@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7ddaa58e39f4d003abf346ab24c26ee2",
+    "content-hash": "60fd64488707387c85864ee2e735a998",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -1853,6 +1853,64 @@
             },
             "time": "2026-11-15T13:41:13+00:00",
             "published-time": "2026-11-15T13:41:42+00:00"
+        },
+        {
+            "name": "webware/provider-ordering-preprocessor",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/webinertia/provider-ordering-preprocessor.git",
+                "reference": "6081007ba919f87fef29919148128a3bbc46566e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/webinertia/provider-ordering-preprocessor/zipball/6081007ba919f87fef29919148128a3bbc46566e",
+                "reference": "6081007ba919f87fef29919148128a3bbc46566e",
+                "shasum": ""
+            },
+            "require": {
+                "php": "~8.4.1 || ~8.5.0 || ~8.6.0"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35.0",
+                "laminas/laminas-config-aggregator": "^1.21",
+                "phpbench/phpbench": "^1.7",
+                "phpunit/phpunit": "^13.4.4",
+                "roave/backward-compatibility-check": "^8.21.0",
+                "roave/security-advisories": "dev-master",
+                "webware/webware-tools": "^1.1.8"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Webware\\ProviderOrdering\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Joey Smith",
+                    "email": "jsmith@webinertia.net",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Declares config provider ordering on the provider itself, as a pre-processor for laminas/laminas-config-aggregator",
+            "keywords": [
+                "config-aggregator",
+                "config-provider",
+                "laminas",
+                "mezzio",
+                "webware"
+            ],
+            "support": {
+                "issues": "https://github.com/webinertia/provider-ordering-preprocessor/issues",
+                "source": "https://github.com/webinertia/provider-ordering-preprocessor/tree/1.0.0"
+            },
+            "time": "2026-12-06T05:22:43+00:00",
+            "published-time": "2026-12-06T23:00:11+00:00"
         },
         {
             "name": "webware/webware-tools",
