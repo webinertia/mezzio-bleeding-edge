@@ -51,7 +51,7 @@ docker compose down
 On this Windows machine, import `compose.yml` and `compose.async.yml` through WSL Container
 Desktop. The compose files remain Docker Compose v2 compatible for CI and Linux hosts.
 
-### TrueAsync server
+## TrueAsync server
 
 The async runtime uses `true_async_server` from the `trueasync/php-true-async` image. The
 extension owns the listener, HTTP parsing, static files, workers, hot reload, and shutdown.

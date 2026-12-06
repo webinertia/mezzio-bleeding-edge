@@ -17,7 +17,7 @@
     "repositories": [
         {
             "type": "path",
-            "url": "../webware-async",
+            "url": "../webware-async*",
             "options": {
                 "symlink": true,
                 "reference": "auto"
@@ -25,7 +25,7 @@
         },
         {
             "type": "path",
-            "url": "../webware-configmanager",
+            "url": "../webware-configmanager*",
             "options": {
                 "symlink": true,
                 "reference": "auto"
@@ -33,11 +33,15 @@
         },
         {
             "type": "path",
-            "url": "../webware-console",
+            "url": "../webware-console*",
             "options": {
                 "symlink": true,
                 "reference": "auto"
             }
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/webinertia/webware-async"
         }
     ],
     "require": {
@@ -51,7 +55,7 @@
         "mezzio/mezzio-fastroute": "^3.14",
         "mezzio/mezzio-helpers": "^5.20",
         "mezzio/mezzio-laminasviewrenderer": "^3.0",
-        "webware/webware-async": "@dev",
+        "webware/webware-async": "dev-refactor/true-async-server",
         "webware/webware-configmanager": "1.0.x-dev",
         "webware/webware-console": "1.0.x-dev",
         "webware/webware-tools": "^2.0"
