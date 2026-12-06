@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Console;
 
 use App\Http\Runtime\AsyncApplicationBootstrap;
-use App\Http\Runtime\AsyncServerRunnerInterface;
+use App\Http\Runtime\AsyncServerStarterInterface;
 use Override;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -27,7 +27,7 @@ final class AsyncStartCommand extends Command
      */
     public function __construct(
         private readonly array $asyncConfig,
-        private readonly AsyncServerRunnerInterface $runner,
+        private readonly AsyncServerStarterInterface $starter,
     ) {
         parent::__construct();
     }
@@ -43,7 +43,7 @@ final class AsyncStartCommand extends Command
     #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $this->runner->run(
+        $this->starter->start(
             $this->asyncConfig,
             new AsyncApplicationBootstrap(self::root())->handler(),
         );

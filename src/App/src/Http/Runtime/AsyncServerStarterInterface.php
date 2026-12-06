@@ -10,11 +10,11 @@ use Psr\Http\Server\RequestHandlerInterface;
 /**
  * @internal
  */
-interface AsyncServerRunnerInterface
+interface AsyncServerStarterInterface
 {
     /**
      * @param array<array-key, mixed> $config
      * @param Closure(): RequestHandlerInterface $handler
      */
-    public function run(array $config, Closure $handler): void;
+    public function start(array $config, Closure $handler): void;
 }

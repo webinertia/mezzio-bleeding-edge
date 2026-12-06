@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace AppTest\Console;
 
 use App\Console\AsyncStartCommand;
-use App\Http\Runtime\AsyncServerRunnerInterface;
+use App\Http\Runtime\AsyncServerStarterInterface;
 use Closure;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
@@ -22,18 +22,18 @@ final class AsyncStartCommandTest extends TestCase
     #[Test]
     public function startsTheServerWithTheConfiguredRoot(): void
     {
-        $config = ['http-server' => ['port' => 8080]];
-        $runner = $this->createMock(AsyncServerRunnerInterface::class);
+        $config  = ['http-server' => ['port' => 8080]];
+        $starter = $this->createMock(AsyncServerStarterInterface::class);
 
-        $runner
+        $starter
             ->expects(static::once())
-            ->method('run')
+            ->method('start')
             ->with(
                 $config,
                 static::isInstanceOf(Closure::class),
             );
 
-        $status = new CommandTester(new AsyncStartCommand($config, $runner))->execute([]);
+        $status = new CommandTester(new AsyncStartCommand($config, $starter))->execute([]);
 
         static::assertSame(Command::SUCCESS, $status);
 
