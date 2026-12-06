@@ -8,11 +8,15 @@ use App\ConfigProvider;
 use App\Http\Handler\Container\HomePageHandlerFactory;
 use App\Http\Handler\HomePageHandler;
 use App\Http\Handler\PingHandler;
+use App\Http\Runtime\Container\AsyncApplicationBootstrapFactory;
 use App\RouteProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Webware\Async\Console\AsyncStartCommand;
+use Webware\Async\Runtime\AsyncHandlerFactoryInterface;
+use Webware\Console\ConsoleInterface;
 
 use function dirname;
 
@@ -42,7 +46,8 @@ final class ConfigProviderTest extends TestCase
 
         $dependencies = [
             'factories'  => [
-                HomePageHandler::class => HomePageHandlerFactory::class,
+                AsyncHandlerFactoryInterface::class => AsyncApplicationBootstrapFactory::class,
+                HomePageHandler::class              => HomePageHandlerFactory::class,
             ],
             'invokables' => [
                 PingHandler::class   => PingHandler::class,
@@ -75,9 +80,14 @@ final class ConfigProviderTest extends TestCase
         static::assertSame($templates, $provider->getTemplates());
         static::assertSame(
             [
-                'dependencies' => $dependencies,
-                'router'       => $router,
-                'templates'    => $templates,
+                'dependencies'          => $dependencies,
+                'router'                => $router,
+                'templates'             => $templates,
+                ConsoleInterface::class => [
+                    'commands' => [
+                        'async:start' => AsyncStartCommand::class,
+                    ],
+                ],
             ],
             $provider->__invoke(),
         );

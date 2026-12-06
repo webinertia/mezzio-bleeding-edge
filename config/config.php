@@ -3,9 +3,12 @@
 declare(strict_types=1);
 
 use App\ConfigProvider;
-use Laminas\ConfigAggregator\ArrayProvider;
-use Laminas\ConfigAggregator\ConfigAggregator;
-use Laminas\ConfigAggregator\PhpFileProvider;
+use Webware\Async\ConfigProvider as AsyncConfigProvider;
+use Webware\ConfigManager\ConfigAggregator;
+use Webware\ConfigManager\ConfigProvider as ConfigManagerConfigProvider;
+use Webware\ConfigManager\Provider\ArrayProvider;
+use Webware\ConfigManager\Provider\PhpFileProvider;
+use Webware\Console\ConfigProvider as ConsoleConfigProvider;
 
 // To enable or disable caching, set the `ConfigAggregator::ENABLE_CACHE` boolean in
 // `config/autoload/local.php`.
@@ -25,6 +28,9 @@ $aggregator = new ConfigAggregator([
     Mezzio\ConfigProvider::class,
     Mezzio\Router\ConfigProvider::class,
     Laminas\Diactoros\ConfigProvider::class,
+    ConfigManagerConfigProvider::class,
+    AsyncConfigProvider::class,
+    ConsoleConfigProvider::class,
     class_exists(Webware\Traccio\ConfigProvider::class, )
         ? Webware\Traccio\ConfigProvider::class
         : function () {
