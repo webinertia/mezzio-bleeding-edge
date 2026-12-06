@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace AppTest;
 
 use App\ConfigProvider;
-use App\Http\RequestHandler\Container\HomePageHandlerFactory;
-use App\Http\RequestHandler\HomePageHandler;
-use App\Http\RequestHandler\PingHandler;
+use App\Http\Handler\Container\HomePageHandlerFactory;
+use App\Http\Handler\HomePageHandler;
+use App\Http\Handler\PingHandler;
 use App\RouteProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;

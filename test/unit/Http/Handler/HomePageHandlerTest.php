@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AppTest\Http\RequestHandler;
+namespace AppTest\Http\Handler;
 
-use App\Http\RequestHandler\HomePageHandler;
+use App\Http\Handler\HomePageHandler;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Diactoros\Response\JsonResponse;
 use Mezzio\Template\TemplateRendererInterface;
