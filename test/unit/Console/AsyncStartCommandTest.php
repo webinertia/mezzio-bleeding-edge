@@ -10,8 +10,11 @@ use Closure;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use ReflectionMethod;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Tester\CommandTester;
+
+use function dirname;
 
 #[CoversClass(AsyncStartCommand::class)]
 final class AsyncStartCommandTest extends TestCase
@@ -33,5 +36,15 @@ final class AsyncStartCommandTest extends TestCase
         $status = new CommandTester(new AsyncStartCommand($config, $runner))->execute([]);
 
         static::assertSame(Command::SUCCESS, $status);
+
+        $root = new ReflectionMethod(AsyncStartCommand::class, 'root');
+
+        static::assertSame(
+            dirname(
+                path  : __DIR__,
+                levels: 3,
+            ),
+            $root->invoke(null),
+        );
     }
 }

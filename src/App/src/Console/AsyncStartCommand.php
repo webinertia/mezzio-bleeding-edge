@@ -32,17 +32,20 @@ final class AsyncStartCommand extends Command
         parent::__construct();
     }
 
+    private static function root(): string
+    {
+        return dirname(
+            path  : __DIR__,
+            levels: 4,
+        );
+    }
+
     #[Override]
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $this->runner->run(
             $this->asyncConfig,
-            new AsyncApplicationBootstrap(
-                dirname(
-                    path  : __DIR__,
-                    levels: 4,
-                ),
-            )->handler(),
+            new AsyncApplicationBootstrap(self::root())->handler(),
         );
 
         return Command::SUCCESS;

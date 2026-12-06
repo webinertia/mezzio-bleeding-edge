@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace AppTest\Http\Runtime;
 
 use App\Http\Runtime\AsyncApplicationBootstrap;
-use Laminas\ServiceManager\Exception\ServiceNotFoundException;
 use Mezzio\Application;
 use Mezzio\MiddlewareFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -32,27 +31,26 @@ final class AsyncApplicationBootstrapTest extends TestCase
         $container = $this->createStub(ContainerInterface::class);
         $container
             ->method('get')
-            ->willThrowException(new ServiceNotFoundException('missing'));
+            ->willThrowException(new AsyncContainerException('missing'));
 
-        AsyncApplicationBootstrapTestFixture::$container = $container;
-        AsyncApplicationBootstrapTestFixture::$app       = null;
-        AsyncApplicationBootstrapTestFixture::$factory   = null;
-
-        $root = $this->createRoot(
-            sprintf('<?php return \\%s::$container;', AsyncApplicationBootstrapTestFixture::class),
-            '<?php return static function (): void {};',
+        $this->assertBootstrapFailureIsReported(
+            $container,
+            'Unable to build the asynchronous application container.',
         );
-        $handler = new AsyncApplicationBootstrap($root)->handler();
+    }
 
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('Unable to build the asynchronous application container.');
+    #[Test]
+    public function aNotFoundFailureIsReported(): void
+    {
+        $container = $this->createStub(ContainerInterface::class);
+        $container
+            ->method('get')
+            ->willThrowException(new AsyncNotFoundException('missing'));
 
-        try {
-            $handler();
-        } finally {
-            $this->resetFixture();
-            $this->removeRoot($root);
-        }
+        $this->assertBootstrapFailureIsReported(
+            $container,
+            'Unable to build the asynchronous application container.',
+        );
     }
 
     #[Test]
@@ -78,6 +76,7 @@ final class AsyncApplicationBootstrapTest extends TestCase
 
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('Unable to build the asynchronous application pipeline.');
+        $this->expectExceptionCode(0);
 
         try {
             $handler();
@@ -122,6 +121,32 @@ final class AsyncApplicationBootstrapTest extends TestCase
             static::assertSame($app, AsyncApplicationBootstrapTestFixture::$app);
             static::assertSame($factory, AsyncApplicationBootstrapTestFixture::$factory);
             static::assertSame($container, AsyncApplicationBootstrapTestFixture::$container);
+        } finally {
+            $this->resetFixture();
+            $this->removeRoot($root);
+        }
+    }
+
+    private function assertBootstrapFailureIsReported(
+        ContainerInterface $container,
+        string $expectedMessage,
+    ): void {
+        AsyncApplicationBootstrapTestFixture::$container = $container;
+        AsyncApplicationBootstrapTestFixture::$app       = null;
+        AsyncApplicationBootstrapTestFixture::$factory   = null;
+
+        $root = $this->createRoot(
+            sprintf('<?php return \\%s::$container;', AsyncApplicationBootstrapTestFixture::class),
+            '<?php return static function (): void {};',
+        );
+        $handler = new AsyncApplicationBootstrap($root)->handler();
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage($expectedMessage);
+        $this->expectExceptionCode(0);
+
+        try {
+            $handler();
         } finally {
             $this->resetFixture();
             $this->removeRoot($root);
