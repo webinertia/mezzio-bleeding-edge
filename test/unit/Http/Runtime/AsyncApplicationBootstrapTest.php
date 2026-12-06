@@ -8,6 +8,7 @@ use App\Http\Runtime\AsyncApplicationBootstrap;
 use Mezzio\Application;
 use Mezzio\MiddlewareFactory;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\CoversFunction;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
@@ -23,6 +24,7 @@ use function sys_get_temp_dir;
 use function unlink;
 
 #[CoversClass(AsyncApplicationBootstrap::class)]
+#[CoversFunction('App\Http\Runtime\createAsyncApplicationHandler')]
 final class AsyncApplicationBootstrapTest extends TestCase
 {
     #[Test]
