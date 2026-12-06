@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace AppTestIntegration;
 
-use App\Http\RequestHandler\Container\HomePageHandlerFactory;
-use App\Http\RequestHandler\HomePageHandler;
+use App\Http\Handler\Container\HomePageHandlerFactory;
+use App\Http\Handler\HomePageHandler;
 use App\RouteProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;

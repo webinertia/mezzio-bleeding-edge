@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AppTest\Http\RequestHandler\Container;
+namespace AppTest\Http\Handler\Container;
 
-use App\Http\RequestHandler\Container\HomePageHandlerFactory;
-use App\Http\RequestHandler\HomePageHandler;
+use App\Http\Handler\Container\HomePageHandlerFactory;
+use App\Http\Handler\HomePageHandler;
 use AppTest\InMemoryContainer;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Diactoros\Response\JsonResponse;

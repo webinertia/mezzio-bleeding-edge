@@ -31,7 +31,7 @@ final class RouteProvider implements RouteProviderInterface
         $routeCollector->get(
             '/mysql/mysqli',
             $middlewareFactory->prepare(
-                Http\RequestHandler\MysqliHandler::class,
+                Http\Handler\MysqliHandler::class,
             ),
             'mysql.mysqli',
         );
@@ -39,7 +39,7 @@ final class RouteProvider implements RouteProviderInterface
         $routeCollector->get(
             '/mysql/pdo',
             $middlewareFactory->prepare(
-                Http\RequestHandler\PdoHandler::class,
+                Http\Handler\PdoHandler::class,
             ),
             'mysql.pdo',
         );

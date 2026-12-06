@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Mysql\Http\RequestHandler;
+namespace App\Http\Handler;
 
 use Laminas\Diactoros\Exception\InvalidArgumentException;
 use Laminas\Diactoros\Response;
@@ -21,11 +21,8 @@ use Override;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
-use Tracy\Debugger;
 
-use function is_array;
-
-final class PdoHandler implements RequestHandlerInterface
+final class HomePageHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly ?TemplateRendererInterface $template = null,
@@ -36,19 +33,12 @@ final class PdoHandler implements RequestHandlerInterface
     public function handle(ServerRequestInterface $request): ResponseInterface
     {
         $data = [
-            'message' => self::class,
+            'message' => 'Welcome to Mezzio!',
         ];
         if (null === $this->template) {
             return new Response\JsonResponse($data);
         }
 
-        /** @var array{tables: list<string>, rows: array<array-key, mixed>}|null $demo */
-        $demo = $request->getAttribute('mysql.demo');
-        if (is_array($demo)) {
-            Debugger::barDump($demo['tables'], 'MysqlHandler: Tables');
-            Debugger::barDump($demo['rows'], 'MysqlHandler: Table Data');
-        }
-
-        return new Response\HtmlResponse($this->template->render('mysql::pdo-page', $data));
+        return new Response\HtmlResponse($this->template->render('app::home-page', $data));
     }
 }
