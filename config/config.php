@@ -14,6 +14,7 @@ $cacheConfig = [
 ];
 
 $aggregator = new ConfigAggregator([
+    \Webware\MessageBus\ConfigProvider::class,
     PhpDb\ConfigProvider::class,
     \PhpDb\Mysql\ConfigProvider::class,
     Laminas\View\ConfigProvider::class,

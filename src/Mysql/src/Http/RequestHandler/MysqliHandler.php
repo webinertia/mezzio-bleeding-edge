@@ -1,0 +1,54 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * This file is part of the Webware Mezzio Bleeding Edge package.
+ *
+ * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
+ * and contributors.
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace Mysql\Http\RequestHandler;
+
+use Laminas\Diactoros\Exception\InvalidArgumentException;
+use Laminas\Diactoros\Response;
+use Mezzio\Template\TemplateRendererInterface;
+use Override;
+use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\ServerRequestInterface;
+use Psr\Http\Server\RequestHandlerInterface;
+use Tracy\Debugger;
+
+use function is_array;
+
+final class MysqliHandler implements RequestHandlerInterface
+{
+    public function __construct(
+        private readonly ?TemplateRendererInterface $template = null,
+    ) {}
+
+    /** @throws InvalidArgumentException */
+    #[Override]
+    public function handle(ServerRequestInterface $request): ResponseInterface
+    {
+        $data = [
+            'message' => self::class,
+        ];
+        if (null === $this->template) {
+            return new Response\JsonResponse($data);
+        }
+
+        /** @var array{tables: list<string>, rows: array<array-key, mixed>}|null $demo */
+        $demo = $request->getAttribute('mysql.demo');
+        if (is_array($demo)) {
+            Debugger::barDump($demo['tables'], 'MysqliHandler: Tables');
+            Debugger::barDump($demo['rows'], 'MysqliHandler: Table Data');
+        }
+
+        return new Response\HtmlResponse($this->template->render('mysql::mysqli-page', $data));
+    }
+}

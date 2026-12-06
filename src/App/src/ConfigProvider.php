@@ -29,25 +29,8 @@ namespace App;
  *                      default_layout: string
  *                }
  */
-class ConfigProvider
+final class ConfigProvider
 {
-    /**
-     * Returns the configuration array
-     *
-     * To add a bit of a structure, each section is defined in a separate
-     * method which returns an array with its configuration.
-     *
-     * @phpstan-return array{dependencies: dependencyArray, templates: templateArray}
-     */
-    public function __invoke(): array
-    {
-        return [
-            'dependencies' => $this->getDependencies(),
-            'router'       => $this->getRouteProviders(),
-            'templates'    => $this->getTemplates(),
-        ];
-    }
-
     /**
      * Returns the container dependencies
      *
@@ -57,11 +40,12 @@ class ConfigProvider
     {
         return [
             'factories'  => [
-                Handler\HomePageHandler::class => Container\HomePageHandlerFactory::class,
-                RouteProvider::class           => Container\RouteProviderFactory::class,
+                Http\RequestHandler\HomePageHandler::class =>
+                    Http\RequestHandler\Container\HomePageHandlerFactory::class,
             ],
             'invokables' => [
-                Handler\PingHandler::class => Handler\PingHandler::class,
+                Http\RequestHandler\PingHandler::class => Http\RequestHandler\PingHandler::class,
+                RouteProvider::class                   => RouteProvider::class,
             ],
         ];
     }
@@ -99,6 +83,23 @@ class ConfigProvider
                 'error' => [__DIR__ . '/../templates/error'],
             ],
             'default_layout' => 'layout::default',
+        ];
+    }
+
+    /**
+     * Returns the configuration array
+     *
+     * To add a bit of a structure, each section is defined in a separate
+     * method which returns an array with its configuration.
+     *
+     * @phpstan-return array{dependencies: dependencyArray, router: routeProviderArray, templates: templateArray}
+     */
+    public function __invoke(): array
+    {
+        return [
+            'dependencies' => $this->getDependencies(),
+            'router'       => $this->getRouteProviders(),
+            'templates'    => $this->getTemplates(),
         ];
     }
 }
