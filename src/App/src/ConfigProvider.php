@@ -14,6 +14,8 @@ declare(strict_types=1);
 
 namespace App;
 
+use Webware\Console\ConsoleInterface;
+
 /**
  * @phpstan-type dependencyArray array{
  *                      delegators?: array<class-string, list<class-string>>,
@@ -28,6 +30,7 @@ namespace App;
  *                      paths: array<string, list<string>>,
  *                      default_layout: string
  *                }
+ * @phpstan-type consoleArray array{commands: array<string, class-string>}
  */
 final class ConfigProvider
 {
@@ -40,6 +43,7 @@ final class ConfigProvider
     {
         return [
             'factories'  => [
+                Console\AsyncStartCommand::class    => Console\Container\AsyncStartCommandFactory::class,
                 Http\Handler\HomePageHandler::class => Http\Handler\Container\HomePageHandlerFactory::class,
             ],
             'invokables' => [
@@ -91,14 +95,24 @@ final class ConfigProvider
      * To add a bit of a structure, each section is defined in a separate
      * method which returns an array with its configuration.
      *
-     * @phpstan-return array{dependencies: dependencyArray, router: routeProviderArray, templates: templateArray}
+     * @phpstan-return array{
+     *     dependencies: dependencyArray,
+     *     router: routeProviderArray,
+     *     templates: templateArray,
+     *     'Webware\Console\ConsoleInterface': consoleArray
+     * }
      */
     public function __invoke(): array
     {
         return [
-            'dependencies' => $this->getDependencies(),
-            'router'       => $this->getRouteProviders(),
-            'templates'    => $this->getTemplates(),
+            'dependencies'          => $this->getDependencies(),
+            'router'                => $this->getRouteProviders(),
+            'templates'             => $this->getTemplates(),
+            ConsoleInterface::class => [
+                'commands' => [
+                    'async:start' => Console\AsyncStartCommand::class,
+                ],
+            ],
         ];
     }
 }
