@@ -40,12 +40,11 @@ final class ConfigProvider
     {
         return [
             'factories'  => [
-                Http\RequestHandler\HomePageHandler::class =>
-                    Http\RequestHandler\Container\HomePageHandlerFactory::class,
+                Http\Handler\HomePageHandler::class => Http\Handler\Container\HomePageHandlerFactory::class,
             ],
             'invokables' => [
-                Http\RequestHandler\PingHandler::class => Http\RequestHandler\PingHandler::class,
-                RouteProvider::class                   => RouteProvider::class,
+                Http\Handler\PingHandler::class => Http\Handler\PingHandler::class,
+                RouteProvider::class            => RouteProvider::class,
             ],
         ];
     }
