@@ -12,7 +12,7 @@ declare(strict_types=1);
  * file that was distributed with this source code.
  */
 
-namespace Mysql\Http\RequestHandler;
+namespace Mysql\Http\Handler;
 
 use Laminas\Diactoros\Exception\InvalidArgumentException;
 use Laminas\Diactoros\Response;
@@ -25,7 +25,7 @@ use Tracy\Debugger;
 
 use function is_array;
 
-final class MysqliHandler implements RequestHandlerInterface
+final class PdoHandler implements RequestHandlerInterface
 {
     public function __construct(
         private readonly ?TemplateRendererInterface $template = null,
@@ -45,10 +45,10 @@ final class MysqliHandler implements RequestHandlerInterface
         /** @var array{tables: list<string>, rows: array<array-key, mixed>}|null $demo */
         $demo = $request->getAttribute('mysql.demo');
         if (is_array($demo)) {
-            Debugger::barDump($demo['tables'], 'MysqliHandler: Tables');
-            Debugger::barDump($demo['rows'], 'MysqliHandler: Table Data');
+            Debugger::barDump($demo['tables'], 'MysqlHandler: Tables');
+            Debugger::barDump($demo['rows'], 'MysqlHandler: Table Data');
         }
 
-        return new Response\HtmlResponse($this->template->render('mysql::mysqli-page', $data));
+        return new Response\HtmlResponse($this->template->render('mysql::pdo-page', $data));
     }
 }

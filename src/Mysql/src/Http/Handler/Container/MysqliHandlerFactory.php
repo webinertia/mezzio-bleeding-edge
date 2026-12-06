@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Mysql\Http\RequestHandler\Container;
+namespace Mysql\Http\Handler\Container;
 
 use Mezzio\Template\TemplateRendererInterface;
-use Mysql\Http\RequestHandler\MysqliHandler;
+use Mysql\Http\Handler\MysqliHandler;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;

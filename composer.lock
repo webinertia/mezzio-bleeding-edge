@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "077953bad796d1b6762cb35e52f36625",
+    "content-hash": "b58665945e903c0553740cf9c46452e3",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -11666,16 +11666,16 @@
         },
         {
             "name": "webware/webware-tools",
-            "version": "1.1.8",
+            "version": "2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/webinertia/webware-tools.git",
-                "reference": "a48a06227d27cf3336d351325d7a5f2245259985"
+                "reference": "0edd81439196b786cdd2b78ead19e13c0dc832f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/webinertia/webware-tools/zipball/a48a06227d27cf3336d351325d7a5f2245259985",
-                "reference": "a48a06227d27cf3336d351325d7a5f2245259985",
+                "url": "https://api.github.com/repos/webinertia/webware-tools/zipball/0edd81439196b786cdd2b78ead19e13c0dc832f2",
+                "reference": "0edd81439196b786cdd2b78ead19e13c0dc832f2",
                 "shasum": ""
             },
             "require": {
@@ -11704,10 +11704,10 @@
             ],
             "support": {
                 "issues": "https://github.com/webinertia/webware-tools/issues",
-                "source": "https://github.com/webinertia/webware-tools/tree/1.1.8"
+                "source": "https://github.com/webinertia/webware-tools/tree/2.0.0"
             },
-            "time": "2026-12-06T02:48:26+00:00",
-            "published-time": "2026-12-06T02:48:42+00:00"
+            "time": "2026-12-06T18:42:13+00:00",
+            "published-time": "2026-12-06T18:46:10+00:00"
         }
     ],
     "aliases": [],

@@ -26,8 +26,8 @@ final class ConfigProvider
             'factories'  => [
                 Http\Middleware\MysqlDemoMiddleware::class =>
                     Http\Middleware\Container\MysqlDemoMiddlewareFactory::class,
-                Http\RequestHandler\MysqliHandler::class  => Http\RequestHandler\Container\MysqliHandlerFactory::class,
-                Http\RequestHandler\PdoHandler::class     => Http\RequestHandler\Container\PdoHandlerFactory::class,
+                Http\Handler\MysqliHandler::class         => Http\Handler\Container\MysqliHandlerFactory::class,
+                Http\Handler\PdoHandler::class            => Http\Handler\Container\PdoHandlerFactory::class,
                 QueryHandler\FetchMysqlDemoHandler::class => QueryHandler\Container\FetchMysqlDemoHandlerFactory::class,
             ],
             'invokables' => [
