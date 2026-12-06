@@ -9,6 +9,7 @@
 /infection.log
 /summary.log
 /vendor/
+/composer.lock
 /.vscode
 /mago-results.txt
 *:Zone.Identifier
