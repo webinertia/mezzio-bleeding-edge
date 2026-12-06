@@ -23,6 +23,8 @@ This is a custom Mezzio skeleton which is built from the latest releases of all 
 
 - It sets en-US as the html elements lang attribute value.
 - It uses Mago for static analysis and linting, through the shared `webware/webware-tools` configuration.
+- The configuration provider list is explicit. `laminas/laminas-component-installer` is disabled
+  because `webware-configmanager` rejects duplicate providers.
 - It uses Pico css framework rather than Bootstrap.
 - It loads HTMX from a CDN.
 
