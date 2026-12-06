@@ -1,4 +1,6 @@
 *
 !cache
 !cache/.gitkeep
+!storage
+!storage/.gitkeep
 !.gitignore

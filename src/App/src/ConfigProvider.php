@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-/*
- * This file is part of the Mezzio Bleeding Edge Skeleton App.
+/**
+ * This file is part of the Webware Mezzio Bleeding Edge package.
  *
- * Copyright (c) 2025-2026 Joey Smith <jsmith@webinertia.net>
+ * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
  * and contributors.
  *
  * For the full copyright and license information, please view the LICENSE
@@ -13,6 +13,9 @@ declare(strict_types=1);
  */
 
 namespace App;
+
+use Webware\MessageBus\ConfigProvider as MessageBusConfigProvider;
+use Webware\MessageBus\MessageBusInterface;
 
 /**
  * @phpstan-type dependencyArray array{
@@ -29,26 +32,8 @@ namespace App;
  *                      default_layout: string
  *                }
  */
-class ConfigProvider
+final class ConfigProvider
 {
-    public const DB_PATH = __DIR__ . '/../../../data/storage/phpdb_sqlite.db';
-    /**
-     * Returns the configuration array
-     *
-     * To add a bit of a structure, each section is defined in a separate
-     * method which returns an array with its configuration.
-     *
-     * @phpstan-return array{dependencies: dependencyArray, templates: templateArray}
-     */
-    public function __invoke(): array
-    {
-        return [
-            'dependencies' => $this->getDependencies(),
-            'router'       => $this->getRouteProviders(),
-            'templates'    => $this->getTemplates(),
-        ];
-    }
-
     /**
      * Returns the container dependencies
      *
@@ -58,11 +43,16 @@ class ConfigProvider
     {
         return [
             'factories'  => [
-                Handler\HomePageHandler::class => Container\HomePageHandlerFactory::class,
-                RouteProvider::class           => Container\RouteProviderFactory::class,
+                Http\Middleware\SqliteDemoMiddleware::class =>
+                    Http\Middleware\Container\SqliteDemoMiddlewareFactory::class,
+                Http\RequestHandler\HomePageHandler::class =>
+                    Http\RequestHandler\Container\HomePageHandlerFactory::class,
+                QueryHandler\FetchSqliteDemoHandler::class =>
+                    QueryHandler\Container\FetchSqliteDemoHandlerFactory::class,
             ],
             'invokables' => [
-                Handler\PingHandler::class => Handler\PingHandler::class,
+                Http\RequestHandler\PingHandler::class => Http\RequestHandler\PingHandler::class,
+                RouteProvider::class                   => RouteProvider::class,
             ],
         ];
     }
@@ -100,6 +90,33 @@ class ConfigProvider
                 'error' => [__DIR__ . '/../templates/error'],
             ],
             'default_layout' => 'layout::default',
+        ];
+    }
+
+    /**
+     * Returns the configuration array
+     *
+     * To add a bit of a structure, each section is defined in a separate
+     * method which returns an array with its configuration.
+     *
+     * @phpstan-return array{
+     *     dependencies: dependencyArray,
+     *     router: routeProviderArray,
+     *     templates: templateArray,
+     *     'Webware\MessageBus\MessageBusInterface': array{query_map: array<class-string, class-string>}
+     * }
+     */
+    public function __invoke(): array
+    {
+        return [
+            'dependencies'             => $this->getDependencies(),
+            'router'                   => $this->getRouteProviders(),
+            'templates'                => $this->getTemplates(),
+            MessageBusInterface::class => [
+                MessageBusConfigProvider::QUERY_MAP_KEY => [
+                    Query\FetchSqliteDemoQuery::class => QueryHandler\FetchSqliteDemoHandler::class,
+                ],
+            ],
         ];
     }
 }
