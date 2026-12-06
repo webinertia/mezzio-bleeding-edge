@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6860b07f1524a9ce69635f56d1e5d7ac",
+    "content-hash": "e03cad246feeb963a1732626709ce563",
     "packages": [
         {
             "name": "brick/varexporter",
@@ -4271,11 +4271,11 @@
         },
         {
             "name": "webware/webware-async",
-            "version": "dev-refactor/true-async-server",
+            "version": "0.1.x-dev",
             "dist": {
                 "type": "path",
                 "url": "../webware-async",
-                "reference": "3b62a3cb66abcde8b991ca04336f37b796077a3c"
+                "reference": "0de0909728d311d0ed0db3c93c39de61ced7c90c"
             },
             "require": {
                 "ext-true_async": "*",
