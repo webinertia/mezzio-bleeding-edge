@@ -10,8 +10,6 @@
 /summary.log
 /vendor/
 /.vscode
-/config/development.config.php
-/config/autoload/development.local.php
 /mago-results.txt
 *:Zone.Identifier
 
