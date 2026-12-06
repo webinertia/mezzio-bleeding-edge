@@ -14,11 +14,6 @@ declare(strict_types=1);
 
 namespace App;
 
-use App\Http\Runtime\Container\AsyncApplicationBootstrapFactory;
-use Webware\Async\Console\AsyncStartCommand;
-use Webware\Async\Runtime\AsyncHandlerFactoryInterface;
-use Webware\Console\ConsoleInterface;
-
 /**
  * @phpstan-type dependencyArray array{
  *                      delegators?: array<class-string, list<class-string>>,
@@ -33,7 +28,6 @@ use Webware\Console\ConsoleInterface;
  *                      paths: array<string, list<string>>,
  *                      default_layout: string
  *                }
- * @phpstan-type consoleArray array{commands: array<string, class-string>}
  */
 final class ConfigProvider
 {
@@ -46,7 +40,6 @@ final class ConfigProvider
     {
         return [
             'factories'  => [
-                AsyncHandlerFactoryInterface::class => AsyncApplicationBootstrapFactory::class,
                 Http\Handler\HomePageHandler::class => Http\Handler\Container\HomePageHandlerFactory::class,
             ],
             'invokables' => [
@@ -98,24 +91,14 @@ final class ConfigProvider
      * To add a bit of a structure, each section is defined in a separate
      * method which returns an array with its configuration.
      *
-     * @phpstan-return array{
-     *     dependencies: dependencyArray,
-     *     router: routeProviderArray,
-     *     templates: templateArray,
-     *     'Webware\Console\ConsoleInterface': consoleArray
-     * }
+     * @phpstan-return array{dependencies: dependencyArray, router: routeProviderArray, templates: templateArray}
      */
     public function __invoke(): array
     {
         return [
-            'dependencies'          => $this->getDependencies(),
-            'router'                => $this->getRouteProviders(),
-            'templates'             => $this->getTemplates(),
-            ConsoleInterface::class => [
-                'commands' => [
-                    'async:start' => AsyncStartCommand::class,
-                ],
-            ],
+            'dependencies' => $this->getDependencies(),
+            'router'       => $this->getRouteProviders(),
+            'templates'    => $this->getTemplates(),
         ];
     }
 }

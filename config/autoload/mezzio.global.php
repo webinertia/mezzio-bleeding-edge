@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Webware\ConfigManager\ConfigAggregator;
+use Laminas\ConfigAggregator\ConfigAggregator;
 
 return [
     // Toggle the configuration cache. Set this to boolean false, or remove the

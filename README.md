@@ -11,20 +11,17 @@ This is a custom Mezzio skeleton which is built from the latest releases of all 
 
 - Skeleton uses a RouteProvider for routes instead of a config/routes.php file.
 - It uses laminas/laminas-stratigility:"^4.3.0"
-- Development mode is provided by `webware/webware-console`. Enabling or disabling it also drops the
-  aggregated configuration cache, so a stale cache cannot survive a mode change.
+- Currently mezzio/mezzio-tooling can not be installed due to a conflict with stratigility.
+  Which means that laminas/laminas-development-mode can not be installed. However, you can enable development
+  mode manually in a config file with the following values.
 
-  ```bash
-  composer dev:status
-  composer dev:enable
-  composer dev:disable
-  composer dev:clear-cache
-  ```
+  ```php
+    'debug'                        => true,
+    ConfigAggregator::ENABLE_CACHE => false,
+    ```
 
 - It sets en-US as the html elements lang attribute value.
 - It uses Mago for static analysis and linting, through the shared `webware/webware-tools` configuration.
-- The configuration provider list is explicit. `laminas/laminas-component-installer` is disabled
-  because `webware-configmanager` rejects duplicate providers.
 - It uses Pico css framework rather than Bootstrap.
 - It loads HTMX from a CDN.
 
@@ -50,33 +47,14 @@ docker compose exec tooling mago lint
 docker compose down
 ```
 
-On this Windows machine, import `compose.yml` and `compose.async.yml` through WSL Container
-Desktop. The compose files remain Docker Compose v2 compatible for CI and Linux hosts.
-
-## TrueAsync server
-
-The async runtime uses `true_async_server` from the `trueasync/php-true-async` image. The
-extension owns the listener, HTTP parsing, static files, workers, hot reload, and shutdown.
-`webware/webware-async` only maps the extension request and response to PSR-7.
-
-```bash
-docker compose -f compose.yml -f compose.async.yml up --build
-docker compose -f compose.yml -f compose.async.yml exec async composer test
-```
-
-`async:start` is provided by `webware/webware-async` and mapped through `webware/webware-console` and is started with:
-
-```bash
-php vendor/bin/webware async:start
-```
-
-Development mode enables hot reload through `WEBWARE_ASYNC_HOT_RELOAD=1`. The worker count comes
-from `WEBWARE_ASYNC_WORKERS`, defaulting to `Async\available_parallelism()`.
+Use `wslc` instead of `docker` on Windows, per the container runtime rule in
+`.github/copilot-instructions.md`.
 
 ```json
     "require": {
         "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
         "laminas/laminas-component-installer": "^3.7",
+        "laminas/laminas-config-aggregator": "^1.19",
         "laminas/laminas-diactoros": "^3.8",
         "laminas/laminas-servicemanager": "^4.5",
         "laminas/laminas-stdlib": "^3.21",
@@ -84,17 +62,15 @@ from `WEBWARE_ASYNC_WORKERS`, defaulting to `Async\available_parallelism()`.
         "mezzio/mezzio": "^3.26",
         "mezzio/mezzio-fastroute": "^3.14",
         "mezzio/mezzio-helpers": "^5.20",
-        "mezzio/mezzio-laminasviewrenderer": "^3.0",
-        "webware/webware-async": "@dev",
-        "webware/webware-configmanager": "1.0.x-dev",
-        "webware/webware-console": "1.0.x-dev",
-        "webware/webware-tools": "^2.0"
+        "mezzio/mezzio-laminasviewrenderer": "^3.0"
     },
     "require-dev": {
         "infection/infection": "^0.35.0",
         "phpbench/phpbench": "^1.7",
         "phpunit/phpunit": "^13.4.4",
+        "roave/backward-compatibility-check": "^8.21.0",
         "roave/security-advisories": "dev-master",
-        "webware/traccio": "1.1.x-dev"
+        "webware/traccio": "1.1.x-dev",
+        "webware/webware-tools": "^1.1.8"
     },
 ```
