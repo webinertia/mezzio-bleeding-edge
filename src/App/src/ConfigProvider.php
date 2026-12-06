@@ -45,14 +45,13 @@ final class ConfigProvider
             'factories'  => [
                 Http\Middleware\SqliteDemoMiddleware::class =>
                     Http\Middleware\Container\SqliteDemoMiddlewareFactory::class,
-                Http\RequestHandler\HomePageHandler::class =>
-                    Http\RequestHandler\Container\HomePageHandlerFactory::class,
+                Http\Handler\HomePageHandler::class => Http\Handler\Container\HomePageHandlerFactory::class,
                 QueryHandler\FetchSqliteDemoHandler::class =>
                     QueryHandler\Container\FetchSqliteDemoHandlerFactory::class,
             ],
             'invokables' => [
-                Http\RequestHandler\PingHandler::class => Http\RequestHandler\PingHandler::class,
-                RouteProvider::class                   => RouteProvider::class,
+                Http\Handler\PingHandler::class => Http\Handler\PingHandler::class,
+                RouteProvider::class            => RouteProvider::class,
             ],
         ];
     }

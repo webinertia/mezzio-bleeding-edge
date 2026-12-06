@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace AppTest;
 
 use App\ConfigProvider;
+use App\Http\Handler\Container\HomePageHandlerFactory;
+use App\Http\Handler\HomePageHandler;
+use App\Http\Handler\PingHandler;
 use App\Http\Middleware\Container\SqliteDemoMiddlewareFactory;
 use App\Http\Middleware\SqliteDemoMiddleware;
-use App\Http\RequestHandler\Container\HomePageHandlerFactory;
-use App\Http\RequestHandler\HomePageHandler;
-use App\Http\RequestHandler\PingHandler;
 use App\Query\FetchSqliteDemoQuery;
 use App\QueryHandler\Container\FetchSqliteDemoHandlerFactory;
 use App\QueryHandler\FetchSqliteDemoHandler;
