@@ -14,12 +14,16 @@ declare(strict_types=1);
 
 namespace Mysql;
 
+use Mezzio\Exception\InvalidMiddlewareException;
 use Mezzio\MiddlewareFactoryInterface;
 use Mezzio\Router\RouteCollectorInterface;
 use Mezzio\Router\RouteProviderInterface;
+use Override;
 
 final class RouteProvider implements RouteProviderInterface
 {
+    /** @throws InvalidMiddlewareException */
+    #[Override]
     public function registerRoutes(
         RouteCollectorInterface $routeCollector,
         MiddlewareFactoryInterface $middlewareFactory,
@@ -27,17 +31,17 @@ final class RouteProvider implements RouteProviderInterface
         $routeCollector->get(
             '/mysql/mysqli',
             $middlewareFactory->prepare(
-                Handler\MysqliHandler::class
+                Http\RequestHandler\MysqliHandler::class,
             ),
-            'mysql.mysqli'
+            'mysql.mysqli',
         );
 
         $routeCollector->get(
             '/mysql/pdo',
             $middlewareFactory->prepare(
-                Handler\PdoHandler::class
+                Http\RequestHandler\PdoHandler::class,
             ),
-            'mysql.pdo'
+            'mysql.pdo',
         );
     }
 }
