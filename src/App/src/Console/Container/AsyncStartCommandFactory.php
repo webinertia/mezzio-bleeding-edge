@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Console\Container;
 
 use App\Console\AsyncStartCommand;
+use App\Http\Runtime\AsyncServerRunner;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;
@@ -28,6 +29,7 @@ final readonly class AsyncStartCommandFactory
 
         return new AsyncStartCommand(
             is_array($asyncConfig) ? $asyncConfig : [],
+            new AsyncServerRunner(),
         );
     }
 }

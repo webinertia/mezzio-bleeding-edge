@@ -27,46 +27,39 @@ final readonly class AsyncApplicationBootstrap
     {
         $root = $this->root;
 
-        /**
-         * @throws RuntimeException
-         */
-        $handler = static function () use ($root): RequestHandlerInterface {
-            try {
-                /** @var ContainerInterface $container */
-                $container = require "{$root}/config/container.php";
+        return (
+            /**
+             * @throws RuntimeException
+             */
+            static function () use ($root): RequestHandlerInterface {
+                try {
+                    /** @var ContainerInterface $container */
+                    $container = require "{$root}/config/container.php";
 
-                $app = $container->get(Application::class);
+                    $app = $container->get(Application::class);
 
-                $factory = $container->get(MiddlewareFactory::class);
+                    $factory = $container->get(MiddlewareFactory::class);
 
-                /** @var callable $pipeline */
-                $pipeline = require "{$root}/config/pipeline.php";
+                    /** @var callable $pipeline */
+                    $pipeline = require "{$root}/config/pipeline.php";
 
-                $pipeline($app, $factory, $container);
+                    $pipeline($app, $factory, $container);
 
-                return $app;
-            } catch (ContainerExceptionInterface|NotFoundExceptionInterface $exception) {
-                throw new RuntimeException(
-                    'Unable to build the asynchronous application container.',
-                    0,
-                    $exception,
-                );
-            } catch (Throwable $exception) {
-                throw new RuntimeException(
-                    'Unable to build the asynchronous application pipeline.',
-                    0,
-                    $exception,
-                );
+                    return $app;
+                } catch (ContainerExceptionInterface|NotFoundExceptionInterface $exception) {
+                    throw new RuntimeException(
+                        'Unable to build the asynchronous application container.',
+                        0,
+                        $exception,
+                    );
+                } catch (Throwable $exception) {
+                    throw new RuntimeException(
+                        'Unable to build the asynchronous application pipeline.',
+                        0,
+                        $exception,
+                    );
+                }
             }
-        };
-
-        $unbound = Closure::bind($handler, null, null);
-
-        if (null === $unbound) {
-            return $handler;
-        }
-
-        /** @var Closure(): RequestHandlerInterface $unbound */
-        return $unbound;
+        );
     }
 }

@@ -10,6 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Container\ContainerInterface;
+use ReflectionProperty;
 
 #[CoversClass(AsyncStartCommandFactory::class)]
 #[CoversClass(AsyncStartCommand::class)]
@@ -34,5 +35,13 @@ final class AsyncStartCommandFactoryTest extends TestCase
         $command = new AsyncStartCommandFactory()($container);
 
         static::assertInstanceOf(AsyncStartCommand::class, $command);
+        static::assertSame('async:start', $command->getName());
+
+        $asyncConfig = new ReflectionProperty(AsyncStartCommand::class, 'asyncConfig');
+
+        static::assertSame(
+            ['http-server' => ['port' => 8080]],
+            $asyncConfig->getValue($command),
+        );
     }
 }
