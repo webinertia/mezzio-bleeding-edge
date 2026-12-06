@@ -1,4 +1,11 @@
-# Mezzio Bleeding Edge
+# webware/mezzio-bleeding-edge
+
+[![PHP Version](https://img.shields.io/packagist/php-v/webware/mezzio-bleeding-edge)](https://packagist.org/packages/webware/mezzio-bleeding-edge)
+[![Latest Version](https://img.shields.io/packagist/v/webware/mezzio-bleeding-edge)](https://packagist.org/packages/webware/mezzio-bleeding-edge)
+[![License](https://img.shields.io/github/license/webinertia/mezzio-bleeding-edge)](LICENSE)
+[![Continuous Integration](https://github.com/webinertia/mezzio-bleeding-edge/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml/badge.svg)](https://github.com/webinertia/mezzio-bleeding-edge/actions/workflows/required/webinertia/.github/.github/workflows/continuous-integration.yml)
+[![codecov](https://codecov.io/gh/webinertia/mezzio-bleeding-edge/graph/badge.svg)](https://codecov.io/gh/webinertia/mezzio-bleeding-edge)
+[![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fwebinertia%2Fmezzio-bleeding-edge%2F1.1.x)](https://dashboard.stryker-mutator.io/reports/github.com/webinertia/mezzio-bleeding-edge/1.1.x)
 
 This is a custom Mezzio skeleton which is built from the latest releases of all dependencies (to the extent possible).
 
@@ -14,8 +21,7 @@ This is a custom Mezzio skeleton which is built from the latest releases of all 
     ```
 
 - It sets en-US as the html elements lang attribute value.
-- It uses PHPStan for static analysis rather than Psalm which is what laminas/mezzio uses.
-  In its current state it passes at level 10 without a baseline.
+- It uses Mago for static analysis and linting, through the shared `webware/webware-tools` configuration.
 - It uses Pico css framework rather than Bootstrap.
 - It loads HTMX from a CDN.
 
@@ -30,9 +36,23 @@ I'm sure this goes without saying but all you need do is fork/clone this locally
 composer install
 ```
 
+The toolchain also runs in a container, so no native PHP install is needed:
+
+```bash
+docker compose up -d
+docker compose exec tooling composer install
+docker compose exec tooling composer test
+docker compose exec tooling composer test-integration
+docker compose exec tooling mago lint
+docker compose down
+```
+
+Use `wslc` instead of `docker` on Windows, per the container runtime rule in
+`.github/copilot-instructions.md`.
+
 ```json
     "require": {
-        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "php": "~8.4.1 || ~8.5.0 || ~8.6.0",
         "laminas/laminas-component-installer": "^3.7",
         "laminas/laminas-config-aggregator": "^1.19",
         "laminas/laminas-diactoros": "^3.8",
@@ -45,11 +65,12 @@ composer install
         "mezzio/mezzio-laminasviewrenderer": "^3.0"
     },
     "require-dev": {
-        "filp/whoops": "^2.15.4",
-        "laminas/laminas-coding-standard": "^3.1",
-        "phpstan/phpstan": "^2.1",
-        "phpstan/phpstan-phpunit": "^2.0",
-        "phpunit/phpunit": "^11.5.42",
-        "roave/security-advisories": "dev-master"
+        "infection/infection": "^0.35.0",
+        "phpbench/phpbench": "^1.7",
+        "phpunit/phpunit": "^13.4.4",
+        "roave/backward-compatibility-check": "^8.21.0",
+        "roave/security-advisories": "dev-master",
+        "webware/traccio": "1.1.x-dev",
+        "webware/webware-tools": "^1.1.8"
     },
 ```
