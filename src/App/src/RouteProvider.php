@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-/*
- * This file is part of the Mezzio Bleeding Edge Skeleton App.
+/**
+ * This file is part of the Webware Mezzio Bleeding Edge package.
  *
- * Copyright (c) 2025-2026 Joey Smith <jsmith@webinertia.net>
+ * Copyright (c) 2026 Joey Smith <jsmith@webinertia.net>
  * and contributors.
  *
  * For the full copyright and license information, please view the LICENSE
@@ -14,12 +14,16 @@ declare(strict_types=1);
 
 namespace App;
 
+use Mezzio\Exception\InvalidMiddlewareException;
 use Mezzio\MiddlewareFactoryInterface;
 use Mezzio\Router\RouteCollectorInterface;
 use Mezzio\Router\RouteProviderInterface;
+use Override;
 
 final class RouteProvider implements RouteProviderInterface
 {
+    /** @throws InvalidMiddlewareException */
+    #[Override]
     public function registerRoutes(
         RouteCollectorInterface $routeCollector,
         MiddlewareFactoryInterface $middlewareFactory,
@@ -27,17 +31,17 @@ final class RouteProvider implements RouteProviderInterface
         $routeCollector->get(
             '/',
             $middlewareFactory->prepare(
-                Handler\HomePageHandler::class
+                Http\RequestHandler\HomePageHandler::class,
             ),
-            'home'
+            'home',
         );
 
         $routeCollector->get(
             '/ping',
             $middlewareFactory->prepare(
-                Handler\PingHandler::class
+                Http\RequestHandler\PingHandler::class,
             ),
-            'api.ping'
+            'api.ping',
         );
     }
 }
