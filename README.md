@@ -64,7 +64,7 @@ docker compose -f compose.yml -f compose.async.yml up --build
 docker compose -f compose.yml -f compose.async.yml exec async composer test
 ```
 
-`async:start` is registered through `webware/webware-console` and is started with:
+`async:start` is provided by `webware/webware-async` and mapped through `webware/webware-console` and is started with:
 
 ```bash
 php vendor/bin/webware async:start

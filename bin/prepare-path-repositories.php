@@ -2,21 +2,6 @@
 
 declare(strict_types=1);
 
-use function array_merge;
-use function dirname;
-use function escapeshellarg;
-use function exec;
-use function fwrite;
-use function getenv;
-use function is_dir;
-use function is_file;
-use function is_string;
-use function json_decode;
-use function preg_replace;
-use function sprintf;
-use function str_starts_with;
-use function substr;
-
 if (false === getenv('CI')) {
     return;
 }

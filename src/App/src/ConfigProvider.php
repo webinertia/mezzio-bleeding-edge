@@ -14,6 +14,9 @@ declare(strict_types=1);
 
 namespace App;
 
+use App\Http\Runtime\Container\AsyncApplicationBootstrapFactory;
+use Webware\Async\Console\AsyncStartCommand;
+use Webware\Async\Runtime\AsyncHandlerFactoryInterface;
 use Webware\Console\ConsoleInterface;
 
 /**
@@ -43,7 +46,7 @@ final class ConfigProvider
     {
         return [
             'factories'  => [
-                Console\AsyncStartCommand::class    => Console\Container\AsyncStartCommandFactory::class,
+                AsyncHandlerFactoryInterface::class => AsyncApplicationBootstrapFactory::class,
                 Http\Handler\HomePageHandler::class => Http\Handler\Container\HomePageHandlerFactory::class,
             ],
             'invokables' => [
@@ -110,7 +113,7 @@ final class ConfigProvider
             'templates'             => $this->getTemplates(),
             ConsoleInterface::class => [
                 'commands' => [
-                    'async:start' => Console\AsyncStartCommand::class,
+                    'async:start' => AsyncStartCommand::class,
                 ],
             ],
         ];

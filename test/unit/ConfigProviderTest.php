@@ -5,16 +5,17 @@ declare(strict_types=1);
 namespace AppTest;
 
 use App\ConfigProvider;
-use App\Console\AsyncStartCommand;
-use App\Console\Container\AsyncStartCommandFactory;
 use App\Http\Handler\Container\HomePageHandlerFactory;
 use App\Http\Handler\HomePageHandler;
 use App\Http\Handler\PingHandler;
+use App\Http\Runtime\Container\AsyncApplicationBootstrapFactory;
 use App\RouteProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
+use Webware\Async\Console\AsyncStartCommand;
+use Webware\Async\Runtime\AsyncHandlerFactoryInterface;
 use Webware\Console\ConsoleInterface;
 
 use function dirname;
@@ -45,8 +46,8 @@ final class ConfigProviderTest extends TestCase
 
         $dependencies = [
             'factories'  => [
-                AsyncStartCommand::class => AsyncStartCommandFactory::class,
-                HomePageHandler::class   => HomePageHandlerFactory::class,
+                AsyncHandlerFactoryInterface::class => AsyncApplicationBootstrapFactory::class,
+                HomePageHandler::class              => HomePageHandlerFactory::class,
             ],
             'invokables' => [
                 PingHandler::class   => PingHandler::class,

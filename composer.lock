@@ -4275,15 +4275,17 @@
             "dist": {
                 "type": "path",
                 "url": "../webware-async",
-                "reference": "9a102eec7798f62f712bedf827bb027d983a9f89"
+                "reference": "3b62a3cb66abcde8b991ca04336f37b796077a3c"
             },
             "require": {
                 "ext-true_async": "*",
                 "ext-true_async_server": "*",
                 "laminas/laminas-diactoros": "^3.10",
                 "php": "^8.6",
+                "psr/container": "^2.0",
                 "psr/http-message": "^1.1 || ^2.0",
-                "psr/http-server-handler": "^1.0"
+                "psr/http-server-handler": "^1.0",
+                "symfony/console": "^7.4 || ^8.0"
             },
             "require-dev": {
                 "phpunit/phpunit": "^13.4",
