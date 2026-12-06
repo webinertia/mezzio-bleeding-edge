@@ -27,6 +27,8 @@ return function (Application $app, MiddlewareFactory $factory, ContainerInterfac
 
     $app->pipe(ServerUrlMiddleware::class);
 
+    $app->pipe(Postgres\Http\Middleware\PostgresDemoMiddleware::class);
+
     // Pipe more middleware here that you want to execute on every request:
     // - bootstrapping
     // - pre-conditions

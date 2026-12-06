@@ -14,12 +14,16 @@ declare(strict_types=1);
 
 namespace App;
 
+use Mezzio\Exception\InvalidMiddlewareException;
 use Mezzio\MiddlewareFactoryInterface;
 use Mezzio\Router\RouteCollectorInterface;
 use Mezzio\Router\RouteProviderInterface;
+use Override;
 
 final class RouteProvider implements RouteProviderInterface
 {
+    /** @throws InvalidMiddlewareException */
+    #[Override]
     public function registerRoutes(
         RouteCollectorInterface $routeCollector,
         MiddlewareFactoryInterface $middlewareFactory,
@@ -27,17 +31,17 @@ final class RouteProvider implements RouteProviderInterface
         $routeCollector->get(
             '/',
             $middlewareFactory->prepare(
-                Handler\HomePageHandler::class
+                Http\RequestHandler\HomePageHandler::class,
             ),
-            'home'
+            'home',
         );
 
         $routeCollector->get(
             '/ping',
             $middlewareFactory->prepare(
-                Handler\PingHandler::class
+                Http\RequestHandler\PingHandler::class,
             ),
-            'api.ping'
+            'api.ping',
         );
     }
 }
