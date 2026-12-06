@@ -31,7 +31,7 @@ final class RouteProvider implements RouteProviderInterface
         $routeCollector->get(
             '/',
             $middlewareFactory->prepare(
-                Http\RequestHandler\HomePageHandler::class,
+                Http\Handler\HomePageHandler::class,
             ),
             'home',
         );
@@ -39,7 +39,7 @@ final class RouteProvider implements RouteProviderInterface
         $routeCollector->get(
             '/ping',
             $middlewareFactory->prepare(
-                Http\RequestHandler\PingHandler::class,
+                Http\Handler\PingHandler::class,
             ),
             'api.ping',
         );

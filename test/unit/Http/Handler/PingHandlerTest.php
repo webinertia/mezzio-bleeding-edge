@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace AppTest\Http\RequestHandler;
+namespace AppTest\Http\Handler;
 
-use App\Http\RequestHandler\PingHandler;
+use App\Http\Handler\PingHandler;
 use Laminas\Diactoros\Response\JsonResponse;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\CoversMethod;

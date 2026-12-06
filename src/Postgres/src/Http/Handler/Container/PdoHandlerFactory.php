@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Postgres\Http\RequestHandler\Container;
+namespace Postgres\Http\Handler\Container;
 
 use Mezzio\Template\TemplateRendererInterface;
-use Postgres\Http\RequestHandler\PdoHandler;
+use Postgres\Http\Handler\PdoHandler;
 use Psr\Container\ContainerExceptionInterface;
 use Psr\Container\ContainerInterface;
 use Psr\Container\NotFoundExceptionInterface;

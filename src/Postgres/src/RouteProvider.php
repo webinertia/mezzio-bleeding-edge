@@ -31,7 +31,7 @@ final class RouteProvider implements RouteProviderInterface
         $routeCollector->get(
             '/postgres/pdo',
             $middlewareFactory->prepare(
-                Http\RequestHandler\PdoHandler::class,
+                Http\Handler\PdoHandler::class,
             ),
             'postgres.pdo',
         );

@@ -16,7 +16,7 @@ final class ConfigProvider
             'factories'  => [
                 Http\Middleware\PostgresDemoMiddleware::class =>
                     Http\Middleware\Container\PostgresDemoMiddlewareFactory::class,
-                Http\RequestHandler\PdoHandler::class => Http\RequestHandler\Container\PdoHandlerFactory::class,
+                Http\Handler\PdoHandler::class => Http\Handler\Container\PdoHandlerFactory::class,
                 QueryHandler\FetchPostgresDemoHandler::class =>
                     QueryHandler\Container\FetchPostgresDemoHandlerFactory::class,
             ],
